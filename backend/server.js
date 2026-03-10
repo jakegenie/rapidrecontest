@@ -2,6 +2,13 @@ const express = require('express');
 const cors = require('cors');
 const db = require('./database');
 
+// Auto-seed if database is empty
+const stepCount = db.prepare('SELECT COUNT(*) as count FROM recon_steps').get().count;
+if (stepCount === 0) {
+  console.log('Empty database detected, running seed...');
+  require('./seed');
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json());
