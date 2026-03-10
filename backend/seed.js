@@ -1,6 +1,6 @@
 const db = require('./database');
 
-// Clear existing data
+// Clear existing data and reset auto-increment
 db.exec(`
   DELETE FROM vendor_messages;
   DELETE FROM appraisal_info;
@@ -13,6 +13,7 @@ db.exec(`
   DELETE FROM vehicle_timeline;
   DELETE FROM vehicles;
   DELETE FROM recon_steps;
+  DELETE FROM sqlite_sequence;
 `);
 
 // Insert all 44 workflow steps matching INDYAUTOMAN's process
