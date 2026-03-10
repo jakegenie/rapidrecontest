@@ -1,0 +1,97 @@
+.details-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-input {
+  width: 240px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.step-header-bar {
+  padding: 6px 16px;
+  background: var(--bg-gray);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.step-header-name {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.step-header-count {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.details-vehicle-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border-bottom: 2px solid var(--border);
+}
+
+.details-table {
+  font-size: 11px;
+}
+
+.details-table th {
+  padding: 4px 6px;
+  font-size: 10px;
+}
+
+.details-table td {
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.details-vehicle-row {
+  transition: background 0.1s;
+}
+
+.details-vehicle-row:hover {
+  background: #FFF8E1;
+}
+
+.details-vehicle-row.selected {
+  background: #FFF3E0;
+  border-left: 3px solid var(--primary);
+}
+
+.stock-cell {
+  font-weight: 600;
+}
+
+.vin-cell {
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.vehicle-cell {
+  min-width: 200px;
+}
+
+.vehicle-cell strong {
+  font-size: 12px;
+}
+
+.center-cell {
+  text-align: center;
+}

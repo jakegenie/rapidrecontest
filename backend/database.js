@@ -7,7 +7,6 @@ db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
 db.exec(`
-  -- Customizable workflow steps (buckets)
   CREATE TABLE IF NOT EXISTS recon_steps (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -20,7 +19,6 @@ db.exec(`
     created_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Vehicles
   CREATE TABLE IF NOT EXISTS vehicles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vin TEXT NOT NULL UNIQUE,
@@ -36,19 +34,26 @@ db.exec(`
     price REAL,
     transmission TEXT,
     engine TEXT,
+    package TEXT,
     vehicle_type TEXT DEFAULT 'Used',
     current_step_id INTEGER REFERENCES recon_steps(id),
     sellable_score INTEGER,
     detail_score INTEGER,
     condition_score INTEGER,
     in_active_arbitration INTEGER DEFAULT 0,
+    dms_status TEXT DEFAULT 'R',
+    recalls INTEGER DEFAULT 0,
     acquired_date TEXT,
     recon_start_date TEXT,
     frontline_date TEXT,
+    first_import TEXT,
+    business_unit TEXT,
+    qr_code TEXT,
+    retail_image_url TEXT,
+    in_dms INTEGER DEFAULT 1,
     created_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Vehicle step history / timeline
   CREATE TABLE IF NOT EXISTS vehicle_timeline (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
@@ -59,7 +64,6 @@ db.exec(`
     notes TEXT
   );
 
-  -- Forms (VDI, inspections, etc.)
   CREATE TABLE IF NOT EXISTS form_templates (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -69,7 +73,6 @@ db.exec(`
     created_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Submitted form data
   CREATE TABLE IF NOT EXISTS form_submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
@@ -79,13 +82,13 @@ db.exec(`
     created_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Work items (repairs, approvals, declines)
   CREATE TABLE IF NOT EXISTS work_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
     step_id INTEGER REFERENCES recon_steps(id),
     description TEXT NOT NULL,
     category TEXT,
+    phase TEXT,
     estimated_cost REAL DEFAULT 0,
     approved_cost REAL,
     status TEXT DEFAULT 'recommended',
@@ -96,28 +99,52 @@ db.exec(`
     updated_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Photos
   CREATE TABLE IF NOT EXISTS photos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
-    photo_type TEXT NOT NULL,
+    photo_type TEXT NOT NULL CHECK(photo_type IN ('retail', 'recon', 'appraisal', 'damage')),
     url TEXT NOT NULL,
     caption TEXT,
     uploaded_by TEXT,
     created_at TEXT DEFAULT (datetime('now'))
   );
 
-  -- Arbitration log
   CREATE TABLE IF NOT EXISTS arbitrations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
     issue TEXT NOT NULL,
     notes TEXT,
     receivable_amount REAL,
+    age_days INTEGER DEFAULT 0,
     status TEXT DEFAULT 'open',
     created_by TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
+    content TEXT NOT NULL,
+    created_by TEXT,
+    created_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS vendor_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
+    vendor_name TEXT,
+    message TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS appraisal_info (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vehicle_id INTEGER NOT NULL REFERENCES vehicles(id) UNIQUE,
+    sales_person TEXT,
+    appraiser TEXT,
+    recon_estimate REAL,
+    appraisal_note TEXT
   );
 `);
 

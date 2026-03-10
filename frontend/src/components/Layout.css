@@ -1,0 +1,79 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  padding: 0 12px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+}
+
+.nav-link {
+  color: white;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  transition: background 0.15s;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.15);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: rgba(0,0,0,0.2);
+  font-weight: 600;
+}
+
+.nav-link.disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-icon {
+  color: white;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.nav-icon:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-gray);
+}

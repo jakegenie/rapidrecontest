@@ -1,0 +1,162 @@
+.page-with-sidebar {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.overview-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.overview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.overview-table-wrap {
+  flex: 1;
+  overflow: auto;
+}
+
+.overview-table {
+  font-size: 11px;
+}
+
+.overview-table th {
+  font-size: 10px;
+  padding: 4px 6px;
+}
+
+.overview-table td {
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+.vehicle-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+
+.vehicle-row:hover {
+  background: #FAFAFA;
+}
+
+.col-flag { width: 20px; text-align: center; }
+.col-num { width: 30px; text-align: center; color: var(--text-muted); }
+.col-step { width: 80px; }
+.col-img { width: 120px; }
+.col-fav { width: 24px; text-align: center; }
+.col-stock { width: 80px; }
+.col-media { width: 40px; text-align: center; }
+.col-vehicle { min-width: 180px; }
+.col-dis { width: 60px; text-align: center; }
+.col-dir { width: 60px; text-align: center; }
+.col-dms { width: 40px; text-align: center; }
+.col-recalls { width: 50px; text-align: center; }
+.col-notes { min-width: 250px; }
+.col-expand { width: 24px; text-align: center; }
+
+.step-flag {
+  font-size: 10px;
+}
+
+.step-label {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.vehicle-thumb {
+  width: 100px;
+  height: 65px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-placeholder {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px;
+}
+
+.star {
+  color: #CCC;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.star:hover {
+  color: #FFB300;
+}
+
+.stock-number {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.arb-icon {
+  color: var(--warning);
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+.media-count {
+  color: var(--text-muted);
+}
+
+.vehicle-info strong {
+  font-size: 12px;
+  display: block;
+}
+
+.vehicle-sub {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+.notes-preview {
+  font-size: 10px;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.expand-btn {
+  font-size: 16px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.expand-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}

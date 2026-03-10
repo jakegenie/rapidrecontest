@@ -1,0 +1,61 @@
+.arbitrations-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.arb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.arb-filters {
+  display: flex;
+  gap: 6px;
+}
+
+.arb-table-wrap {
+  flex: 1;
+  overflow: auto;
+}
+
+.arb-table {
+  font-size: 12px;
+  min-width: 900px;
+}
+
+.arb-table th {
+  font-size: 10px;
+}
+
+.arb-row {
+  transition: background 0.1s;
+}
+
+.arb-row:hover {
+  background: #FFF8E1;
+}
+
+.arb-active {
+  background: #FFF3E0;
+}
+
+.issue-cell {
+  max-width: 200px;
+  font-weight: 500;
+}
+
+.notes-cell {
+  max-width: 250px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.amount-cell {
+  font-weight: 600;
+  text-align: right;
+}
